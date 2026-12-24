@@ -52,11 +52,13 @@
   --color-gray-900: #0f172b;
   --color-gray-950: #020618;
 
-  --shadow-soft: 0 1px 2px rgb(16 24 40 / 4%), 0 12px 32px -12px rgb(16 24 40 / 10%);
+  --shadow-soft:
+    0 1px 2px rgb(16 24 40 / 4%), 0 12px 32px -12px rgb(16 24 40 / 10%);
 
   --radius-card: 1.125rem;
 
-  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --animate-card-enter: card-enter var(--default-transition-duration)
     calc(mod(sibling-index(), 25) * 125 * 1ms) ease-out both;
@@ -76,6 +78,11 @@
   }
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
 html,
 body {
   min-height: 100%;
@@ -86,24 +93,4 @@ body {
 
 body {
   @apply text-gray-900 bg-background;
-}
-
-.glass-card {
-  background: var(--color-light);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-soft);
-}
-
-.highlight-card {
-  @apply text-white;
-  background:
-    radial-gradient(circle at 100% 0%, rgb(91 79 245 / 55%), transparent 55%),
-    radial-gradient(circle at 0% 100%, rgb(215 245 107 / 18%), transparent 45%),
-    var(--color-dark);
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-gray-300) transparent;
 }
