@@ -192,7 +192,7 @@ export default function Home() {
 
   return (
     <Layout>
-      <Layout.Body className="space-y-6">
+      <Layout.Body className="space-y-page">
         <Stack className="items-start justify-between gap-4 sm:items-center">
           <Stack direction="column" className="gap-1">
             <Typography variant="heading-5">Dashboard</Typography>
@@ -206,7 +206,7 @@ export default function Home() {
           </Button>
         </Stack>
 
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-page">
           {stats.map((item) => (
             <Card key={item.title} className="w-full">
               <Card.Body className="flex items-start gap-4 p-5">
@@ -242,7 +242,7 @@ export default function Home() {
           ))}
         </section>
 
-        <section className="grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-6">
+        <section className="grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-page">
           <Card className="lg:col-span-3">
             <Card.Header className="flex items-center justify-between gap-4">
               <Stack direction="column" className="gap-0.5">
@@ -314,7 +314,7 @@ export default function Home() {
                 </Typography>
               </Stack>
             </Card.Header>
-            <Card.Body className="space-y-5">
+            <Card.Body className="space-y-page">
               <div className="rounded-xl bg-light-primary p-4">
                 <Stack className="items-start justify-between gap-2">
                   <Stack direction="column" className="gap-0.5">
@@ -402,7 +402,7 @@ export default function Home() {
           </Card>
         </section>
 
-        <section className="grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-6">
+        <section className="grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-page">
           <Card className="lg:col-span-3">
             <Card.Header className="flex items-center justify-between gap-4">
               <Stack direction="column" className="gap-0.5">
@@ -491,7 +491,7 @@ export default function Home() {
                 </Typography>
               </Stack>
             </Card.Header>
-            <Card.Body className="space-y-4">
+            <Card.Body className="space-y-page">
               {topProducts.map((product, index) => (
                 <Stack key={product.name} className="items-center gap-3">
                   <div

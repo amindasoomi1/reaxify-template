@@ -15,7 +15,7 @@ function Layout<E extends ElementType = "section">({
       data-platform={whoami.name}
       data-runtime={whoami.runtime}
       className={twMerge(
-        "layout relative w-full grid grid-rows-[auto_1fr_auto] min-h-[calc(100svh-var(--header-height,0px))] px-(--layout-padding,0) transition-[padding] mx-auto",
+        "layout relative w-full grid grid-rows-[auto_1fr_auto] min-h-[calc(100svh-var(--header-height,0px)-var(--gap,0)*2)] transition-[padding] mx-auto",
         className,
       )}
       {...props}
@@ -33,7 +33,7 @@ function Header({
   return (
     <header
       className={twMerge(
-        "layout-header sticky top-(--header-height) w-full bg-background py-4 z-1 min-w-0 min-h-0",
+        "layout-header sticky top-(--header-height) w-full bg-background py-2 z-1 min-w-0 min-h-0",
         className,
       )}
       {...props}
@@ -50,7 +50,7 @@ function Body({
 }: ComponentPropsWithoutAs<"main">) {
   return (
     <main
-      className={twMerge("layout-body py-6 min-w-0 min-h-0", className)}
+      className={twMerge("layout-body py-3 min-w-0 min-h-0", className)}
       {...props}
     >
       {children}
@@ -66,7 +66,7 @@ function Footer({
   return (
     <div
       className={twMerge(
-        "layout-footer sticky bottom-0 w-full bg-background py-4 z-1 min-w-0 min-h-0",
+        "layout-footer sticky bottom-0 w-full bg-background py-2 z-1 min-w-0 min-h-0",
         className,
       )}
       {...props}

@@ -2,6 +2,14 @@
 @import "./layout.css";
 @source '../../../node_modules/reaxify';
 
+:root {
+  --gap: 0.75rem;
+  --sidebar-prime-width: 14.375rem;
+  --sidebar-main-width: 4.5rem;
+  --header-height: 4rem;
+  --gap-page: var(--gap);
+}
+
 @utility container {
   padding-inline: 1rem;
   margin-inline: auto;
@@ -52,10 +60,9 @@
   --color-gray-900: #0f172b;
   --color-gray-950: #020618;
 
-  --shadow-soft:
-    0 1px 2px rgb(16 24 40 / 4%), 0 12px 32px -12px rgb(16 24 40 / 10%);
+  --shadow: 0 1px 2px rgb(16 24 40 / 4%), 0 12px 32px -12px rgb(16 24 40 / 10%);
 
-  --radius-card: 1.125rem;
+  --radius: 1.125rem;
 
   --font-sans:
     "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -64,6 +71,8 @@
     calc(mod(sibling-index(), 25) * 125 * 1ms) ease-out both;
 
   --default-transition-duration: 300ms;
+
+  --spacing-page: var(--gap-page);
 }
 
 @keyframes card-enter {

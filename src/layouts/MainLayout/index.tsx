@@ -1,4 +1,4 @@
-import { ErrorBoundaryProvider, ProfileProvider } from "@/providers";
+import { ProfileProvider } from "@/providers";
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import { cn } from "reaxify/helpers";
@@ -31,19 +31,14 @@ export default function MainLayout() {
     <ProfileProvider>
       <div
         className={cn(
-          "[--header-height:4rem] [--main-width:4.5rem] [--prime-width:14.375rem] [--layout-padding:1rem] transition-[padding]",
+          "px-(--gap) transition-[padding]",
           lgOpen
-            ? "lg:[--layout-padding:1.5rem]"
-            : "lg:[--layout-padding:4rem]",
-          lgOpen
-            ? "lg:ps-[calc(var(--main-width)+var(--prime-width))]"
-            : "lg:ps-(--main-width)",
+            ? "lg:ps-[calc(var(--sidebar-main-width)+var(--sidebar-prime-width)+var(--gap)*3)]"
+            : "lg:ps-[calc(var(--sidebar-main-width)+var(--gap)*2)]",
         )}
       >
         <Header onToggle={toggle} onToggleLg={toggleLg} />
-        <ErrorBoundaryProvider>
-          <Outlet />
-        </ErrorBoundaryProvider>
+        <Outlet />
         <Sidebar
           open={open}
           lgOpen={lgOpen}

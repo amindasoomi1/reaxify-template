@@ -12,9 +12,6 @@
     var(--default-offset) + var(--navigation-button-height)
   );
 }
-:root:has(.layout[data-platform="ios-pwa"]) {
-  --offset-bottom: revert;
-}
 :root:has(.layout[data-runtime="native"]) {
   cursor: default;
   -webkit-user-select: none;
