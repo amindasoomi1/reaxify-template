@@ -1,4 +1,5 @@
-import { Icon } from "@/components";
+import { AuthAside, Icon, Logo } from "@/components";
+import { appConfig } from "@/constants";
 import { useObjectState, useStepper } from "@/hooks";
 import { Layout } from "@/layouts";
 import { IconName } from "@/types";
@@ -11,15 +12,8 @@ import {
 } from "react";
 import { Form } from "react-form-rules";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  Button,
-  Card,
-  Fill,
-  Progress,
-  Stack,
-  Typography,
-} from "reaxify/components";
-import { cn, wait } from "reaxify/helpers";
+import { Button, Card, Progress, Stack, Typography } from "reaxify/components";
+import { wait } from "reaxify/helpers";
 import { usePersistedState } from "reaxify/hooks";
 import { createContext } from "use-context-selector";
 import Business from "./Business";
@@ -71,36 +65,32 @@ export default function Onboarding() {
         title: "Email",
         id: "email",
         icon: "Sms",
-        subtitle: "Create your account",
-        description:
-          "Enter your work email to get started. We'll send a verification code next.",
+        subtitle: "Your email",
+        description: "We'll send a short verification code to this address.",
         component: Email,
       },
       {
         title: "Verify",
         id: "verify",
         icon: "ShieldTick",
-        subtitle: "Confirm it's you",
-        description:
-          "Check your inbox for a 6-digit code. It may take a minute to arrive.",
+        subtitle: "Verify email",
+        description: "Enter the 6-digit code from your inbox.",
         component: Verify,
       },
       {
         title: "Business",
         id: "business",
         icon: "Building",
-        subtitle: "About your business",
-        description:
-          "Tell us what kind of company you run and what tools you use today.",
+        subtitle: "Your business",
+        description: "A few details so we can tailor your workspace.",
         component: Business,
       },
       {
         title: "Company",
         id: "company",
         icon: "Tag",
-        subtitle: "Company details",
-        description:
-          "Add your company name and website to finish setting up your workspace.",
+        subtitle: "Company profile",
+        description: "Name and website — you can change these later.",
         component: Company,
       },
     ],
@@ -144,144 +134,129 @@ export default function Onboarding() {
     },
   );
 
-  const continueLabel = stepStatus.isLastStep ? "Complete setup" : "Continue";
+  const continueLabel = stepStatus.isLastStep ? "Finish" : "Continue";
 
   return (
     <Layout>
-      <Layout.Body className="flex flex-col items-center justify-center p-4 sm:p-6">
-        <Stack direction="column" className="mb-6 w-full max-w-md gap-5">
-          <nav
-            aria-label="Onboarding steps"
-            className="flex w-full items-center"
+      <Layout.Body className="min-h-svh w-full p-0 lg:grid lg:grid-cols-2">
+        <AuthAside
+          eyebrow="Get started"
+          title="Create your workspace"
+          description={`Set up ${appConfig.title} in a few steps. No credit card — just email, verify, and go.`}
+          highlights={[
+            { icon: "Sms", title: "Verify in seconds" },
+            { icon: "Building", title: "Fit for your business" },
+            { icon: "TickCircle", title: "Ready when you are" },
+          ]}
+        />
+
+        <section className="flex min-h-svh flex-col items-center justify-center p-4 sm:p-6 lg:p-10">
+          <Stack
+            direction="column"
+            className="mb-6 w-full max-w-md animate-fade-up gap-4 lg:hidden"
           >
-            {steps.map((step, index) => {
-              const isCompleted = index < stepStatus.currentIndex;
-              const isActive = index === stepStatus.currentIndex;
-
-              return (
-                <Fragment key={step.id}>
-                  {index !== 0 && (
-                    <Fill
-                      className={cn(
-                        "mx-2 mb-5 h-px",
-                        index <= stepStatus.currentIndex
-                          ? "bg-primary"
-                          : "bg-gray-200",
-                      )}
-                      aria-hidden
-                    />
-                  )}
-                  <Stack
-                    direction="column"
-                    className="shrink-0 items-center gap-1.5"
-                  >
-                    <span
-                      className={cn(
-                        "flex size-8 items-center justify-center rounded-full text-sm font-medium",
-                        isCompleted && "bg-primary text-white",
-                        isActive &&
-                          "bg-primary/10 text-primary ring-2 ring-primary",
-                        !isCompleted &&
-                          !isActive &&
-                          "bg-gray-100 text-gray-400",
-                      )}
-                    >
-                      {isCompleted ? (
-                        <Icon name="TickCircle" className="size-4" />
-                      ) : (
-                        index + 1
-                      )}
-                    </span>
-                    <Typography
-                      variant="body-3"
-                      className={cn(
-                        "text-center",
-                        isActive
-                          ? "font-medium text-gray-800"
-                          : "text-gray-500",
-                      )}
-                    >
-                      {step.title}
-                    </Typography>
-                  </Stack>
-                </Fragment>
-              );
-            })}
-          </nav>
-        </Stack>
-
-        <Card
-          as={Form}
-          onSubmit={stepActions.next}
-          className="flex min-h-125 w-full max-w-lg flex-col border-0 shadow-lg ring-1 ring-border/60 *:data-[name='card-body']:flex-1"
-        >
-          <Card.Header className="space-y-4">
-            <Stack className="items-start gap-4">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                <Icon name={activeStep.icon} className="size-5 text-primary" />
-              </div>
-              <Stack direction="column" className="gap-1">
-                <Typography variant="heading-5" className="text-gray-700">
-                  {activeStep.subtitle}
-                </Typography>
-                <Typography variant="body-2" className="text-gray-500">
-                  {activeStep.description}
-                </Typography>
-              </Stack>
-            </Stack>
-            <Progress value={stepStatus.progress} className="w-full" />
-          </Card.Header>
-
-          <OnboardingContext.Provider value={{ data, setData, handleSetData }}>
-            {createElement(activeStep.component ?? Fragment)}
-          </OnboardingContext.Provider>
-
-          <Card.Footer className="flex flex-col gap-4 border-t">
-            <Button
-              type="submit"
-              className="w-full flex items-center justify-center gap-2"
-              size="lg"
-            >
-              {continueLabel}
-              {stepStatus.isLastStep ? (
-                <Icon name="TickCircle" className="size-5" />
-              ) : (
-                <Icon name="ArrowRight" className="size-5" />
-              )}
-            </Button>
-
-            <Stack className="items-center justify-between gap-4">
-              {!stepStatus.isFirstStep ? (
-                <Button
-                  type="button"
-                  variant="text"
-                  color="dark"
-                  size="sm"
-                  className="inline-flex items-center gap-1 shadow-none"
-                  onClick={stepActions.prev}
-                >
-                  <Icon name="ArrowLeft" className="size-4" />
-                  Back
-                </Button>
-              ) : (
-                <Button
-                  as={Link}
-                  to="/login"
-                  variant="text"
-                  color="dark"
-                  size="sm"
-                  className="inline-flex items-center gap-1 shadow-none"
-                >
-                  <Icon name="Login" className="size-4" />
-                  Sign in instead
-                </Button>
-              )}
-              <Typography variant="body-3" className="text-gray-400">
-                {stepStatus.currentIndex + 1} / {stepStatus.totalSteps}
+            <Logo className="mx-auto h-8" />
+            <Stack direction="column" className="gap-1 text-center">
+              <Typography variant="heading-5" className="text-gray-900">
+                Create account
+              </Typography>
+              <Typography variant="body-2" className="text-gray-500">
+                Step {stepStatus.currentIndex + 1} of {stepStatus.totalSteps} ·{" "}
+                {activeStep.title}
               </Typography>
             </Stack>
-          </Card.Footer>
-        </Card>
+            <Progress value={stepStatus.progress} className="w-full" />
+          </Stack>
+
+          <Stack
+            direction="column"
+            className="mb-4 hidden w-full max-w-md animate-fade-down gap-2 lg:flex"
+          >
+            <Stack className="items-center justify-between gap-4">
+              <span className="muted-label">
+                Step {stepStatus.currentIndex + 1} of {stepStatus.totalSteps}
+              </span>
+              <Typography variant="body-3" className="font-medium text-primary">
+                {activeStep.title}
+              </Typography>
+            </Stack>
+            <Progress value={stepStatus.progress} className="h-1.5 w-full" />
+          </Stack>
+
+          <Card
+            as={Form}
+            onSubmit={stepActions.next}
+            className="flex w-full min-h-112 max-w-md animate-fade-up flex-col border-0 *:data-[name='card-body']:flex-1"
+          >
+            <Card.Header>
+              <Stack className="items-start gap-4">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10">
+                  <Icon
+                    name={activeStep.icon}
+                    className="size-5 text-primary"
+                  />
+                </div>
+                <Stack direction="column" className="gap-1">
+                  <Typography variant="heading-5" className="text-gray-900">
+                    {activeStep.subtitle}
+                  </Typography>
+                  <Typography variant="body-2" className="text-gray-500">
+                    {activeStep.description}
+                  </Typography>
+                </Stack>
+              </Stack>
+            </Card.Header>
+
+            <OnboardingContext.Provider value={{ data, setData, handleSetData }}>
+              {createElement(activeStep.component ?? Fragment)}
+            </OnboardingContext.Provider>
+
+            <Card.Footer className="flex flex-col gap-4 border-t">
+              <Button
+                type="submit"
+                className="w-full rounded-xl"
+                size="lg"
+              >
+                {continueLabel}
+                {stepStatus.isLastStep ? (
+                  <Icon name="TickCircle" className="size-5" />
+                ) : (
+                  <Icon name="ArrowRight" className="size-5" />
+                )}
+              </Button>
+
+              <Stack className="items-center justify-between gap-4">
+                {!stepStatus.isFirstStep ? (
+                  <Button
+                    type="button"
+                    variant="text"
+                    color="dark"
+                    size="sm"
+                    className="inline-flex items-center gap-1 shadow-none"
+                    onClick={stepActions.prev}
+                  >
+                    <Icon name="ArrowLeft" className="size-4" />
+                    Back
+                  </Button>
+                ) : (
+                  <Button
+                    as={Link}
+                    to="/login"
+                    variant="text"
+                    color="dark"
+                    size="sm"
+                    className="inline-flex items-center gap-1 shadow-none"
+                  >
+                    Sign in
+                  </Button>
+                )}
+                <Typography variant="body-3" className="text-gray-400">
+                  {Math.round(stepStatus.progress)}% complete
+                </Typography>
+              </Stack>
+            </Card.Footer>
+          </Card>
+        </section>
       </Layout.Body>
     </Layout>
   );

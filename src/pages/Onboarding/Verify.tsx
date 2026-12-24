@@ -13,25 +13,15 @@ export default function Verify() {
   );
 
   return (
-    <Card.Body className="space-y-5">
-      <Stack
-        direction="column"
-        className="rounded-xl border border-border bg-gray-50 p-4"
-      >
-        <Stack className="items-center gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-            <Icon name="Sms" className="size-4 text-primary" />
-          </div>
-          <Stack direction="column" className="gap-0.5">
-            <Typography variant="body-3" className="text-gray-500">
-              Code sent to
-            </Typography>
-            <Typography variant="body-2" className="font-medium text-gray-700">
-              {email || "your email"}
-            </Typography>
-          </Stack>
-        </Stack>
-      </Stack>
+    <Card.Body className="space-y-page">
+      <div className="rounded-xl bg-gray-50 px-4 py-3 ring-1 ring-border/60">
+        <Typography variant="body-3" className="text-gray-500">
+          Sent to
+        </Typography>
+        <Typography variant="body-2" className="font-medium text-gray-900">
+          {email || "your email"}
+        </Typography>
+      </div>
 
       <Textfield
         label="Verification code"
@@ -46,7 +36,7 @@ export default function Verify() {
 
       <Stack className="items-center justify-center gap-1">
         <Typography variant="body-3" className="text-gray-500">
-          Didn&apos;t receive it?
+          Didn&apos;t get it?
         </Typography>
         <Button
           type="button"

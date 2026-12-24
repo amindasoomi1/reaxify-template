@@ -1,6 +1,6 @@
 import { Icon, Textfield } from "@/components";
 import { rules } from "@/constants";
-import { Alert, Card } from "reaxify/components";
+import { Card, Typography } from "reaxify/components";
 import { useContextSelector } from "use-context-selector";
 import { OnboardingContext } from ".";
 
@@ -12,20 +12,12 @@ export default function Email() {
   );
 
   return (
-    <Card.Body className="space-y-5">
-      <Alert variant="soft" color="info">
-        <Alert.Icon>
-          <Icon name="InfoCircle" className="size-5" />
-        </Alert.Icon>
-        <Alert.Content>
-          <Alert.Description>
-            Use your work email for the best experience with team features.
-          </Alert.Description>
-        </Alert.Content>
-      </Alert>
-
+    <Card.Body className="space-y-page">
+      <Typography variant="body-2" className="text-gray-500">
+        Use your work email for team invites and notifications.
+      </Typography>
       <Textfield
-        label="Email"
+        label="Work email"
         rules={rules.email}
         value={email}
         required

@@ -11,23 +11,23 @@ export default function Business() {
   );
 
   return (
-    <Card.Body className="space-y-5">
+    <Card.Body className="space-y-page">
       <Textfield
-        label="What kind of company do you have?"
+        label="Type of business"
         value={data.companyHave}
         setValue={handleSetData("companyHave")}
         required
         prepend={<Icon name="Building" className="size-4 text-gray-400" />}
-        placeholder="e.g. Gym, Retail, SaaS"
+        placeholder="Retail, gym, agency..."
         autoFocus
       />
       <Textfield
-        label="Current software"
+        label="Tools you use today"
         value={data.software}
         setValue={handleSetData("software")}
         required
         prepend={<Icon name="Code" className="size-4 text-gray-400" />}
-        placeholder="e.g. Excel, Shopify"
+        placeholder="Excel, Shopify..."
       />
     </Card.Body>
   );
