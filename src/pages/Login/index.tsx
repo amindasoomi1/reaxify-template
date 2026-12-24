@@ -9,7 +9,14 @@ import { useState } from "react";
 import { Form } from "react-form-rules";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
-import { Button, Card, Divider, Stack, Switch, Typography } from "reaxify/components";
+import {
+  Button,
+  Card,
+  Divider,
+  Stack,
+  Switch,
+  Typography,
+} from "reaxify/components";
 
 const socialProviders = [
   { label: "Google", icon: "Global" as IconName },
@@ -161,7 +168,7 @@ export default function Login() {
               </div>
             </Card.Body>
 
-            <Card.Footer className="flex justify-center gap-1 border-t">
+            <Card.Footer className="flex justify-center items-center gap-1 border-t">
               <Typography variant="body-2" className="text-gray-500">
                 New here?
               </Typography>
