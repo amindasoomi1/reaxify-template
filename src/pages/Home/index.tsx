@@ -198,9 +198,9 @@ export default function Home() {
 
   return (
     <Layout>
-      <Layout.Body className="mx-auto max-w-[88rem] space-y-8 pb-8">
-        <section className="flex animate-card-enter flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <Stack direction="column" className="gap-2">
+      <Layout.Body className="space-y-page">
+        <section className="flex animate-fade-down flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <Stack direction="column" className="gap-1">
             <span className="muted-label">Dashboard</span>
             <Typography variant="heading-4" className="text-gray-900">
               Store performance
@@ -235,11 +235,11 @@ export default function Home() {
           </Stack>
         </section>
 
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-page">
           {stats.map((item) => (
-            <Card key={item.title} className="animate-card-enter border-0">
+            <Card key={item.title} className="animate-fade-up border-0">
               <Card.Body className="flex items-start gap-4 p-5">
-                <Stack direction="column" className="min-w-0 flex-1 gap-2">
+                <Stack direction="column" className="min-w-0 flex-1 gap-1">
                   <Typography variant="body-3" className="text-gray-500">
                     {item.title}
                   </Typography>
@@ -268,9 +268,9 @@ export default function Home() {
           ))}
         </section>
 
-        <section className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-          <Card className="animate-card-enter border-0 xl:col-span-7">
-            <Card.Header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
+        <section className="grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-page">
+          <Card className="animate-fade-left border-0 lg:col-span-3">
+            <Card.Header className="flex items-center justify-between gap-4">
               <Stack direction="column" className="gap-0.5">
                 <Typography variant="heading-6">Recent orders</Typography>
                 <Typography variant="body-3" className="text-gray-500">
@@ -343,8 +343,8 @@ export default function Home() {
             </Card.Body>
           </Card>
 
-          <Card className="animate-card-enter border-0 xl:col-span-5">
-            <Card.Header className="border-b border-border/60 pb-4">
+          <Card className="animate-fade-right border-0 lg:col-span-2">
+            <Card.Header>
               <Stack direction="column" className="gap-0.5">
                 <Typography variant="heading-6">Revenue overview</Typography>
                 <Typography variant="body-3" className="text-gray-500">
@@ -352,10 +352,10 @@ export default function Home() {
                 </Typography>
               </Stack>
             </Card.Header>
-            <Card.Body className="space-y-6 p-5">
-              <div className="rounded-2xl bg-gradient-to-br from-primary/10 via-white to-info/5 p-5 ring-1 ring-border/50">
-                <Stack className="items-start justify-between gap-3">
-                  <Stack direction="column" className="gap-1">
+            <Card.Body className="space-y-page">
+              <div className="rounded-2xl bg-gradient-to-br from-primary/10 via-white to-info/5 p-4 ring-1 ring-border/50">
+                <Stack className="items-start justify-between gap-2">
+                  <Stack direction="column" className="gap-0.5">
                     <span className="muted-label">Total revenue</span>
                     <Typography variant="heading-4" className="text-gray-900">
                       {formatPrice(totalRevenue)}
@@ -388,7 +388,7 @@ export default function Home() {
                     <Stack
                       key={item.label}
                       direction="column"
-                      className="gap-2"
+                      className="gap-1.5"
                     >
                       <Stack className="items-center justify-between gap-2">
                         <Typography variant="body-2" className="text-gray-700">
@@ -410,9 +410,9 @@ export default function Home() {
           </Card>
         </section>
 
-        <section className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-          <Card className="animate-card-enter border-0 xl:col-span-7">
-            <Card.Header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
+        <section className="grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-page">
+          <Card className="animate-fade-left border-0 lg:col-span-3">
+            <Card.Header className="flex items-center justify-between gap-4">
               <Stack direction="column" className="gap-0.5">
                 <Typography variant="heading-6">Customers</Typography>
                 <Typography variant="body-3" className="text-gray-500">
@@ -495,8 +495,8 @@ export default function Home() {
             </Card.Body>
           </Card>
 
-          <Card className="animate-card-enter border-0 xl:col-span-5">
-            <Card.Header className="border-b border-border/60 pb-4">
+          <Card className="animate-fade-right border-0 lg:col-span-2">
+            <Card.Header>
               <Stack direction="column" className="gap-0.5">
                 <Typography variant="heading-6">Top products</Typography>
                 <Typography variant="body-3" className="text-gray-500">
@@ -504,11 +504,11 @@ export default function Home() {
                 </Typography>
               </Stack>
             </Card.Header>
-            <Card.Body className="space-y-4 p-5">
+            <Card.Body className="space-y-page">
               {topProducts.map((product, index) => (
                 <Stack
                   key={product.name}
-                  className="items-center gap-3 rounded-xl p-2 transition-colors hover:bg-gray-50"
+                  className="items-center gap-3 rounded-xl transition-colors hover:bg-gray-50"
                 >
                   <div
                     className={cn(
@@ -520,7 +520,7 @@ export default function Home() {
                   >
                     {index + 1}
                   </div>
-                  <Stack direction="column" className="min-w-0 flex-1 gap-0.5">
+                  <Stack direction="column" className="min-w-0 flex-1 gap-0">
                     <Typography
                       variant="body-2"
                       className="truncate font-semibold text-gray-900"
@@ -547,7 +547,7 @@ export default function Home() {
                 </Stack>
               ))}
             </Card.Body>
-            <Card.Footer className="border-t border-border/60 p-4">
+            <Card.Footer className="border-t">
               <Button
                 variant="soft"
                 color="primary"

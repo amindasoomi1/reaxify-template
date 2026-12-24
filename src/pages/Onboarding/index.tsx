@@ -148,7 +148,7 @@ export default function Onboarding() {
 
   return (
     <Layout>
-      <Layout.Body className="flex min-h-svh flex-col items-center justify-center p-4 sm:p-6">
+      <Layout.Body className="flex flex-col items-center justify-center p-4 sm:p-6">
         <Stack direction="column" className="mb-6 w-full max-w-md gap-5">
           <nav
             aria-label="Onboarding steps"

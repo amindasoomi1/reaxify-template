@@ -9,9 +9,9 @@ type Props = {
 
 export default function Header({ onToggle, onToggleLg }: Props) {
   return (
-    <header className="sticky top-0 z-2 w-full py-(--gap)">
-      <Card className="overflow-hidden rounded-2xl border-0 shadow-sm ring-1 ring-border/70">
-        <Card.Body className="flex h-(--header-height) items-center gap-3 px-3 sm:gap-4 sm:px-4">
+    <header className="sticky top-0 z-2 w-full py-(--gap) transition-[padding]">
+      <Card className="overflow-hidden rounded-2xl border-0 p-0! shadow-sm ring-1 ring-border/70">
+        <Card.Body className="flex h-(--header-height) items-center gap-3 px-(--gap)! py-0!">
           <Button
             type="button"
             variant="text"

@@ -23,12 +23,7 @@ type Props = {
   onHideLg: VoidFunction;
 };
 
-export default function Sidebar({
-  open,
-  lgOpen,
-  onHide,
-  onShowLg,
-}: Props) {
+export default function Sidebar({ open, lgOpen, onHide, onShowLg }: Props) {
   const location = useLocation();
   const getInitActiveGroupIndex = () => {
     const pathname = location.pathname.replace(/^\//, "");
@@ -52,7 +47,7 @@ export default function Sidebar({
   return (
     <aside
       className={cn(
-        "fixed inset-0 z-3 flex size-full gap-2 overflow-hidden p-(--gap) transition-colors [--ratio:-1] rtl:[--ratio:1] sm:gap-(--gap)",
+        "fixed inset-0 z-3 flex size-full gap-(--gap) overflow-hidden p-(--gap) transition-colors [--ratio:-1] rtl:[--ratio:1]",
         open
           ? "pointer-events-auto bg-dark/20 backdrop-blur-[2px]"
           : "pointer-events-none bg-transparent",
@@ -68,11 +63,11 @@ export default function Sidebar({
           "lg:pointer-events-auto lg:[--x:0] rtl:lg:[--x:0]",
         )}
       >
-        <Card.Body className="flex h-full flex-col items-center justify-start overflow-auto py-5">
+        <Card.Body className="flex h-full flex-col items-center justify-start overflow-auto px-0!">
           <div className="flex size-11 items-center justify-center rounded-2xl bg-primary/10">
             <Image src={logo} alt={appConfig.title} className="block size-7" />
           </div>
-          <ul className="w-full flex-1 space-y-2 overflow-auto pt-6 xl:pt-8">
+          <ul className="w-full flex-1 space-y-4 overflow-auto pt-5 lg:space-y-3 xl:pt-5 2xl:space-y-4">
             {navItems.map((e, i) => {
               const active = i === activeGroupIndex;
               return (
@@ -86,13 +81,13 @@ export default function Sidebar({
                         className={cn(
                           "size-11 rounded-xl shadow-none transition-colors",
                           active
-                            ? "bg-primary text-white hover:bg-primary"
+                            ? "bg-primary text-white hover:bg-primary hover:text-gray-300"
                             : "text-gray-500 hover:bg-gray-100 hover:text-gray-800",
                         )}
                         onClick={handleSetActiveGroupIndex(i)}
                         size="icon"
                       >
-                        <Icon name={e.icon} className="size-5" variant="Bulk" />
+                        <Icon name={e.icon} className="size-5" variant="Bold" />
                       </Button>
                     </Toggle.Trigger>
                     <Toggle.Content>
@@ -120,26 +115,24 @@ export default function Sidebar({
             : "lg:pointer-events-none lg:[--x:calc(-100%-var(--sidebar-main-width)-var(--gap)*2)] rtl:lg:[--x:calc(100%+var(--sidebar-main-width)+var(--gap)*2)]",
         )}
       >
-        <Card.Body className="flex h-full flex-col items-start justify-start overflow-auto">
-          <div className="flex h-16 w-full items-center border-b border-border/60 px-4">
-            <Typography
-              variant="body-1"
-              className="flex-1 truncate font-semibold text-gray-900"
-            >
-              {activeGroup?.label}
-            </Typography>
-          </div>
-          <Fill className="w-full overflow-auto px-3 py-3">
+        <Card.Body className="flex h-full flex-col items-start justify-start overflow-auto gap-4">
+          <Typography
+            variant="body-1"
+            className="truncate font-semibold text-gray-900 px-4"
+          >
+            {activeGroup?.label}
+          </Typography>
+          <Fill className="w-full overflow-auto">
             {activeGroup?.items?.map((e, i) => (
               <Fragment key={i}>
-                <ul className="w-full space-y-0.5">
+                <ul className="w-full space-y-2">
                   {e.map((e) => (
                     <li key={e.to} className="h-fit w-full">
                       <NavLink
                         to={e.to}
                         className={({ isActive }) =>
                           cn(
-                            "flex h-9 w-full items-center rounded-lg px-3 text-sm font-medium transition-colors",
+                            "flex w-full items-center text-[0.8125rem] font-normal transition-colors py-1.5 px-4 rounded-md",
                             isActive
                               ? "bg-primary/10 text-primary"
                               : "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
@@ -152,7 +145,7 @@ export default function Sidebar({
                     </li>
                   ))}
                 </ul>
-                <Divider className="my-3 last:hidden" />
+                <Divider className="my-1.5 last:hidden" />
               </Fragment>
             ))}
           </Fill>
