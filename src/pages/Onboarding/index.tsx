@@ -148,7 +148,7 @@ export default function Onboarding() {
 
   return (
     <Layout>
-      <Layout.Body className="flex flex-col items-center justify-center p-4 sm:p-6">
+      <Layout.Body className="flex min-h-svh flex-col items-center justify-center p-4 sm:p-6">
         <Stack direction="column" className="mb-6 w-full max-w-md gap-5">
           <nav
             aria-label="Onboarding steps"
@@ -213,7 +213,7 @@ export default function Onboarding() {
         <Card
           as={Form}
           onSubmit={stepActions.next}
-          className="w-full min-h-125 max-w-md flex flex-col *:data-[name='card-body']:flex-1"
+          className="flex min-h-125 w-full max-w-lg flex-col border-0 shadow-lg ring-1 ring-border/60 *:data-[name='card-body']:flex-1"
         >
           <Card.Header className="space-y-4">
             <Stack className="items-start gap-4">

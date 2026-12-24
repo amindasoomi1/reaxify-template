@@ -10,7 +10,6 @@ import { Form } from "react-form-rules";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 import {
-  Alert,
   Avatar,
   Badge,
   Button,
@@ -100,9 +99,9 @@ export default function Login() {
   return (
     <Layout>
       <Layout.Body className="min-h-svh w-full p-0 lg:grid lg:grid-cols-2">
-        <section className="relative hidden flex-col justify-between overflow-hidden bg-primary p-10 text-white lg:flex">
-          <div className="pointer-events-none absolute -inset-e-24 -top-24 size-72 rounded-full bg-white/10" />
-          <div className="pointer-events-none absolute -bottom-16 -inset-s-16 size-56 rounded-full bg-white/5" />
+        <section className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-primary via-primary to-indigo-800 p-10 text-white lg:flex">
+          <div className="pointer-events-none absolute -inset-e-24 -top-24 size-80 rounded-full bg-white/10 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-20 -inset-s-20 size-64 rounded-full bg-white/5 blur-xl" />
 
           <Stack direction="column" className="relative z-1 gap-8">
             <Logo className="h-9 brightness-0 invert" />
@@ -219,7 +218,7 @@ export default function Login() {
           </Stack>
         </section>
 
-        <section className="flex min-h-svh flex-col items-center justify-center p-4 sm:p-6 lg:p-10">
+        <section className="flex min-h-svh flex-col items-center justify-center bg-white/60 p-4 backdrop-blur-sm sm:p-6 lg:bg-transparent lg:p-10 lg:backdrop-blur-none">
           <Stack
             direction="column"
             className="mb-6 w-full max-w-md gap-4 lg:hidden"
@@ -251,7 +250,11 @@ export default function Login() {
             </div>
           </Stack>
 
-          <Card as={Form} onSubmit={submit} className="w-full max-w-md">
+          <Card
+            as={Form}
+            onSubmit={submit}
+            className="w-full max-w-md border-0 shadow-lg ring-1 ring-border/60"
+          >
             <Card.Header className="hidden space-y-4 lg:block">
               <Stack direction="column" className="gap-1">
                 <Typography variant="heading-5" className="text-gray-700">
@@ -264,18 +267,6 @@ export default function Login() {
             </Card.Header>
 
             <Card.Body className="space-y-5">
-              <Alert variant="soft" color="info">
-                <Alert.Icon>
-                  <Icon name="InfoCircle" className="size-5" />
-                </Alert.Icon>
-                <Alert.Content>
-                  <Alert.Title>Secure login</Alert.Title>
-                  <Alert.Description>
-                    Your session is protected with end-to-end encryption.
-                  </Alert.Description>
-                </Alert.Content>
-              </Alert>
-
               <Textfield
                 label="Email"
                 value={data.email}

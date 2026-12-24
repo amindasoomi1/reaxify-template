@@ -21,8 +21,7 @@ type StatItem = {
   value: string;
   percent: string;
   icon: IconName;
-  bgClasses: string;
-  colorClasses: string;
+  tone: "primary" | "success" | "warning" | "info";
 };
 
 type OrderStatus = "completed" | "pending" | "processing" | "cancelled";
@@ -34,40 +33,45 @@ const orderStatusMap: Record<OrderStatus, { label: string; color: Color }> = {
   cancelled: { label: "Cancelled", color: "danger" },
 };
 
+const toneStyles = {
+  primary: "bg-primary/10 text-primary",
+  success: "bg-light-success text-success",
+  warning: "bg-light-warning text-warning",
+  info: "bg-light-info text-info",
+};
+
 const stats: StatItem[] = [
   {
-    title: "Sales",
+    title: "Total sales",
     value: "6.5K",
-    percent: "4.5%",
+    percent: "+4.5%",
     icon: "PresentionChart",
-    bgClasses: "bg-light-info",
-    colorClasses: "text-info",
+    tone: "primary",
   },
   {
     title: "Customers",
     value: "12K",
-    percent: "7.5%",
+    percent: "+7.5%",
     icon: "Profile2User",
-    bgClasses: "bg-light-warning",
-    colorClasses: "text-warning",
+    tone: "warning",
   },
   {
     title: "Products",
     value: "47K",
-    percent: "8%",
+    percent: "+8%",
     icon: "Box",
-    bgClasses: "bg-light-success",
-    colorClasses: "text-success",
+    tone: "success",
   },
   {
     title: "Revenue",
     value: "$128K",
-    percent: "6.69%",
+    percent: "+6.7%",
     icon: "DollarCircle",
-    bgClasses: "bg-light-secondary",
-    colorClasses: "text-secondary",
+    tone: "info",
   },
 ];
+
+const revenueBars = [42, 58, 48, 72, 65, 82, 78, 91, 86, 95, 88, 100];
 
 const recentOrders = [
   {
@@ -140,7 +144,7 @@ const customers = [
 
 const financialReport = [
   {
-    label: "Product Sales",
+    label: "Product sales",
     amount: 84200,
     target: 100000,
     color: "primary" as Color,
@@ -167,6 +171,8 @@ const topProducts = [
   { name: "Laptop Stand", sold: 189, revenue: 7560, trend: 5.7 },
 ];
 
+const periodFilters = ["7 days", "30 days", "90 days"] as const;
+
 function getInitials(name: string) {
   return name
     .split(" ")
@@ -192,63 +198,83 @@ export default function Home() {
 
   return (
     <Layout>
-      <Layout.Body className="space-y-page">
-        <Stack className="items-start justify-between gap-4 sm:items-center">
-          <Stack direction="column" className="gap-1">
-            <Typography variant="heading-5">Dashboard</Typography>
-            <Typography variant="body-2" className="text-gray-500">
-              Welcome back! Here is what is happening with your store today.
+      <Layout.Body className="mx-auto max-w-[88rem] space-y-8 pb-8">
+        <section className="flex animate-card-enter flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <Stack direction="column" className="gap-2">
+            <span className="muted-label">Dashboard</span>
+            <Typography variant="heading-4" className="text-gray-900">
+              Store performance
+            </Typography>
+            <Typography variant="body-2" className="max-w-xl text-gray-500">
+              A clear snapshot of sales, orders, and customers — updated in real
+              time for your presentation.
             </Typography>
           </Stack>
-          <Button variant="outline" color="dark" size="sm" className="shrink-0">
-            <Icon name="Export" className="size-4" />
-            Export Report
-          </Button>
-        </Stack>
+          <Stack className="flex-wrap gap-2">
+            {periodFilters.map((label, index) => (
+              <Button
+                key={label}
+                type="button"
+                size="sm"
+                variant={index === 1 ? "solid" : "outline"}
+                color={index === 1 ? "primary" : "dark"}
+                className="rounded-full"
+              >
+                {label}
+              </Button>
+            ))}
+            <Button
+              variant="outline"
+              color="dark"
+              size="sm"
+              className="rounded-full"
+            >
+              <Icon name="Export" className="size-4" />
+              Export
+            </Button>
+          </Stack>
+        </section>
 
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-page">
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {stats.map((item) => (
-            <Card key={item.title} className="w-full">
+            <Card key={item.title} className="animate-card-enter border-0">
               <Card.Body className="flex items-start gap-4 p-5">
-                <div className="flex-1">
-                  <Typography variant="body-1">{item.title}</Typography>
-                  <Typography
-                    variant="heading-4"
-                    className={cn("mt-0.5", item.colorClasses)}
-                  >
+                <Stack direction="column" className="min-w-0 flex-1 gap-2">
+                  <Typography variant="body-3" className="text-gray-500">
+                    {item.title}
+                  </Typography>
+                  <Typography variant="heading-4" className="text-gray-900">
                     {item.value}
                   </Typography>
                   <Typography
-                    variant="body-1"
-                    className="mt-3 inline-flex items-center text-success"
+                    variant="body-3"
+                    className="inline-flex items-center gap-1 font-medium text-success"
                   >
-                    <Icon name="ArrowUp" className="size-4" />
+                    <Icon name="ArrowUp" className="size-3.5" />
                     {item.percent}
+                    <span className="font-normal text-gray-400">vs last month</span>
                   </Typography>
-                </div>
+                </Stack>
                 <div
                   className={cn(
-                    "flex size-12 items-center justify-center rounded-2xl",
-                    item.bgClasses,
+                    "flex size-11 shrink-0 items-center justify-center rounded-2xl",
+                    toneStyles[item.tone],
                   )}
                 >
-                  <Icon
-                    name={item.icon}
-                    className={cn("size-6", item.colorClasses)}
-                  />
+                  <Icon name={item.icon} className="size-5" />
                 </div>
               </Card.Body>
             </Card>
           ))}
         </section>
 
-        <section className="grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-page">
-          <Card className="lg:col-span-3">
-            <Card.Header className="flex items-center justify-between gap-4">
+        <section className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+          <Card className="animate-card-enter border-0 xl:col-span-7">
+            <Card.Header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
               <Stack direction="column" className="gap-0.5">
-                <Typography variant="heading-6">Recent Orders</Typography>
+                <Typography variant="heading-6">Recent orders</Typography>
                 <Typography variant="body-3" className="text-gray-500">
-                  Latest transactions from your store
+                  Latest activity across your store
                 </Typography>
               </Stack>
               <Button variant="text" color="primary" size="sm">
@@ -257,14 +283,24 @@ export default function Home() {
             </Card.Header>
             <Card.Body className="p-0">
               <Table.Container>
-                <Table hover striped>
+                <Table hover className="[&_th]:border-0 [&_td]:border-border/50">
                   <Table.Header>
-                    <Table.Row>
-                      <Table.HeaderCell>Order</Table.HeaderCell>
-                      <Table.HeaderCell>Customer</Table.HeaderCell>
-                      <Table.HeaderCell>Amount</Table.HeaderCell>
-                      <Table.HeaderCell>Date</Table.HeaderCell>
-                      <Table.HeaderCell>Status</Table.HeaderCell>
+                    <Table.Row className="bg-gray-50/80">
+                      <Table.HeaderCell className="text-gray-500">
+                        Order
+                      </Table.HeaderCell>
+                      <Table.HeaderCell className="text-gray-500">
+                        Customer
+                      </Table.HeaderCell>
+                      <Table.HeaderCell className="text-gray-500">
+                        Amount
+                      </Table.HeaderCell>
+                      <Table.HeaderCell className="hidden text-gray-500 sm:table-cell">
+                        Date
+                      </Table.HeaderCell>
+                      <Table.HeaderCell className="text-gray-500">
+                        Status
+                      </Table.HeaderCell>
                     </Table.Row>
                   </Table.Header>
                   <Table.Body>
@@ -275,16 +311,18 @@ export default function Home() {
                           <Table.DataCell>
                             <Typography
                               variant="body-2"
-                              className="font-medium"
+                              className="font-semibold text-gray-900"
                             >
                               {order.id}
                             </Typography>
                           </Table.DataCell>
-                          <Table.DataCell>{order.customer}</Table.DataCell>
-                          <Table.DataCell>
+                          <Table.DataCell className="text-gray-700">
+                            {order.customer}
+                          </Table.DataCell>
+                          <Table.DataCell className="font-medium">
                             {formatPrice(order.amount)}
                           </Table.DataCell>
-                          <Table.DataCell className="text-gray-500">
+                          <Table.DataCell className="hidden text-gray-500 sm:table-cell">
                             {formatDate(order.date, "date-time")}
                           </Table.DataCell>
                           <Table.DataCell>
@@ -305,40 +343,39 @@ export default function Home() {
             </Card.Body>
           </Card>
 
-          <Card className="lg:col-span-2">
-            <Card.Header>
+          <Card className="animate-card-enter border-0 xl:col-span-5">
+            <Card.Header className="border-b border-border/60 pb-4">
               <Stack direction="column" className="gap-0.5">
-                <Typography variant="heading-6">Financial Report</Typography>
+                <Typography variant="heading-6">Revenue overview</Typography>
                 <Typography variant="body-3" className="text-gray-500">
-                  Revenue breakdown this month
+                  Monthly progress toward target
                 </Typography>
               </Stack>
             </Card.Header>
-            <Card.Body className="space-y-page">
-              <div className="rounded-xl bg-light-primary p-4">
-                <Stack className="items-start justify-between gap-2">
-                  <Stack direction="column" className="gap-0.5">
-                    <Typography variant="body-2" className="text-gray-600">
-                      Total Revenue
-                    </Typography>
-                    <Typography variant="heading-4" className="text-primary">
+            <Card.Body className="space-y-6 p-5">
+              <div className="rounded-2xl bg-gradient-to-br from-primary/10 via-white to-info/5 p-5 ring-1 ring-border/50">
+                <Stack className="items-start justify-between gap-3">
+                  <Stack direction="column" className="gap-1">
+                    <span className="muted-label">Total revenue</span>
+                    <Typography variant="heading-4" className="text-gray-900">
                       {formatPrice(totalRevenue)}
                     </Typography>
                   </Stack>
                   <Badge color="success" variant="soft" size="sm">
-                    <Icon name="ArrowUp" className="size-3" />
-                    {revenueProgress}%
+                    {revenueProgress}% of goal
                   </Badge>
                 </Stack>
                 <Progress
                   value={revenueProgress}
                   color="primary"
-                  className="mt-3"
+                  className="mt-4"
                 />
                 <Typography variant="body-3" className="mt-2 text-gray-500">
-                  Target: {formatPrice(totalTarget)}
+                  Target {formatPrice(totalTarget)}
                 </Typography>
               </div>
+
+              <MotionBars bars={revenueBars} />
 
               <Divider />
 
@@ -351,11 +388,16 @@ export default function Home() {
                     <Stack
                       key={item.label}
                       direction="column"
-                      className="gap-1.5"
+                      className="gap-2"
                     >
                       <Stack className="items-center justify-between gap-2">
-                        <Typography variant="body-2">{item.label}</Typography>
-                        <Typography variant="body-2" className="font-medium">
+                        <Typography variant="body-2" className="text-gray-700">
+                          {item.label}
+                        </Typography>
+                        <Typography
+                          variant="body-2"
+                          className="font-semibold text-gray-900"
+                        >
                           {formatPrice(item.amount)}
                         </Typography>
                       </Stack>
@@ -365,74 +407,45 @@ export default function Home() {
                 })}
               </Stack>
             </Card.Body>
-            <Card.Footer className="flex items-center justify-between gap-4 border-t">
-              <Stack className="items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-light-success">
-                  <Icon name="Wallet" className="size-4 text-success" />
-                </div>
-                <Stack direction="column" className="gap-0">
-                  <Typography variant="body-3" className="text-gray-500">
-                    Net Profit
-                  </Typography>
-                  <Typography
-                    variant="body-1"
-                    className="font-medium text-success"
-                  >
-                    {formatPrice(32400)}
-                  </Typography>
-                </Stack>
-              </Stack>
-              <Stack className="items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-light-danger">
-                  <Icon name="Receipt" className="size-4 text-danger" />
-                </div>
-                <Stack direction="column" className="gap-0">
-                  <Typography variant="body-3" className="text-gray-500">
-                    Expenses
-                  </Typography>
-                  <Typography
-                    variant="body-1"
-                    className="font-medium text-danger"
-                  >
-                    {formatPrice(9800)}
-                  </Typography>
-                </Stack>
-              </Stack>
-            </Card.Footer>
           </Card>
         </section>
 
-        <section className="grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-page">
-          <Card className="lg:col-span-3">
-            <Card.Header className="flex items-center justify-between gap-4">
+        <section className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+          <Card className="animate-card-enter border-0 xl:col-span-7">
+            <Card.Header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
               <Stack direction="column" className="gap-0.5">
                 <Typography variant="heading-6">Customers</Typography>
                 <Typography variant="body-3" className="text-gray-500">
-                  Your most active buyers
+                  Highest-value buyers this quarter
                 </Typography>
               </Stack>
               <Avatar.Group>
-                {customers.slice(0, 4).map((customer) => (
+                {customers.map((customer) => (
                   <Avatar key={customer.email} size="sm">
                     <Avatar.Fallback>
                       {getInitials(customer.name)}
                     </Avatar.Fallback>
                   </Avatar>
                 ))}
-                <Avatar size="sm">
-                  <Avatar.Count>+8</Avatar.Count>
-                </Avatar>
               </Avatar.Group>
             </Card.Header>
             <Card.Body className="p-0">
               <Table.Container>
-                <Table hover>
+                <Table hover className="[&_th]:border-0 [&_td]:border-border/50">
                   <Table.Header>
-                    <Table.Row>
-                      <Table.HeaderCell>Customer</Table.HeaderCell>
-                      <Table.HeaderCell>Orders</Table.HeaderCell>
-                      <Table.HeaderCell>Total Spent</Table.HeaderCell>
-                      <Table.HeaderCell>Status</Table.HeaderCell>
+                    <Table.Row className="bg-gray-50/80">
+                      <Table.HeaderCell className="text-gray-500">
+                        Customer
+                      </Table.HeaderCell>
+                      <Table.HeaderCell className="text-gray-500">
+                        Orders
+                      </Table.HeaderCell>
+                      <Table.HeaderCell className="text-gray-500">
+                        Spent
+                      </Table.HeaderCell>
+                      <Table.HeaderCell className="text-gray-500">
+                        Status
+                      </Table.HeaderCell>
                     </Table.Row>
                   </Table.Header>
                   <Table.Body>
@@ -445,16 +458,16 @@ export default function Home() {
                                 {getInitials(customer.name)}
                               </Avatar.Fallback>
                             </Avatar>
-                            <Stack direction="column" className="gap-0">
+                            <Stack direction="column" className="min-w-0 gap-0">
                               <Typography
                                 variant="body-2"
-                                className="font-medium"
+                                className="truncate font-semibold text-gray-900"
                               >
                                 {customer.name}
                               </Typography>
                               <Typography
                                 variant="body-3"
-                                className="text-gray-500"
+                                className="truncate text-gray-500"
                               >
                                 {customer.email}
                               </Typography>
@@ -462,7 +475,7 @@ export default function Home() {
                           </Stack>
                         </Table.DataCell>
                         <Table.DataCell>{customer.orders}</Table.DataCell>
-                        <Table.DataCell>
+                        <Table.DataCell className="font-medium">
                           {formatPrice(customer.spent)}
                         </Table.DataCell>
                         <Table.DataCell>
@@ -482,32 +495,35 @@ export default function Home() {
             </Card.Body>
           </Card>
 
-          <Card className="lg:col-span-2">
-            <Card.Header>
+          <Card className="animate-card-enter border-0 xl:col-span-5">
+            <Card.Header className="border-b border-border/60 pb-4">
               <Stack direction="column" className="gap-0.5">
-                <Typography variant="heading-6">Top Products</Typography>
+                <Typography variant="heading-6">Top products</Typography>
                 <Typography variant="body-3" className="text-gray-500">
                   Best sellers this week
                 </Typography>
               </Stack>
             </Card.Header>
-            <Card.Body className="space-y-page">
+            <Card.Body className="space-y-4 p-5">
               {topProducts.map((product, index) => (
-                <Stack key={product.name} className="items-center gap-3">
+                <Stack
+                  key={product.name}
+                  className="items-center gap-3 rounded-xl p-2 transition-colors hover:bg-gray-50"
+                >
                   <div
                     className={cn(
-                      "flex size-9 shrink-0 items-center justify-center rounded-xl text-sm font-semibold",
+                      "flex size-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold",
                       index === 0
-                        ? "bg-light-warning text-warning"
+                        ? "bg-primary text-white"
                         : "bg-gray-100 text-gray-600",
                     )}
                   >
                     {index + 1}
                   </div>
-                  <Stack direction="column" className="min-w-0 flex-1 gap-0">
+                  <Stack direction="column" className="min-w-0 flex-1 gap-0.5">
                     <Typography
                       variant="body-2"
-                      className="truncate font-medium"
+                      className="truncate font-semibold text-gray-900"
                     >
                       {product.name}
                     </Typography>
@@ -518,7 +534,7 @@ export default function Home() {
                   <Typography
                     variant="body-3"
                     className={cn(
-                      "inline-flex shrink-0 items-center gap-0.5 font-medium",
+                      "inline-flex shrink-0 items-center gap-0.5 font-semibold",
                       product.trend >= 0 ? "text-success" : "text-danger",
                     )}
                   >
@@ -531,20 +547,42 @@ export default function Home() {
                 </Stack>
               ))}
             </Card.Body>
-            <Card.Footer className="border-t">
+            <Card.Footer className="border-t border-border/60 p-4">
               <Button
                 variant="soft"
                 color="primary"
-                className="w-full"
+                className="w-full rounded-xl"
                 size="sm"
               >
                 <Icon name="Chart" className="size-4" />
-                View Analytics
+                Open analytics
               </Button>
             </Card.Footer>
           </Card>
         </section>
       </Layout.Body>
     </Layout>
+  );
+}
+
+type MotionBarsProps = {
+  bars: number[];
+  className?: string;
+};
+
+function MotionBars({ bars, className }: MotionBarsProps) {
+  return (
+    <div className={cn("flex h-24 items-end gap-1.5", className)}>
+      {bars.map((value, index) => (
+        <div
+          key={index}
+          className="flex-1 rounded-t-md bg-primary/15"
+          style={{ height: `${value}%` }}
+          aria-hidden
+        >
+          <div className="size-full rounded-t-md bg-primary/80" />
+        </div>
+      ))}
+    </div>
   );
 }

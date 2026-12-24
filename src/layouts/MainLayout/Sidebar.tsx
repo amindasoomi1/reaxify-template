@@ -26,10 +26,8 @@ type Props = {
 export default function Sidebar({
   open,
   lgOpen,
-  // onShow,
   onHide,
   onShowLg,
-  // onHideLg,
 }: Props) {
   const location = useLocation();
   const getInitActiveGroupIndex = () => {
@@ -54,25 +52,27 @@ export default function Sidebar({
   return (
     <aside
       className={cn(
-        "fixed flex gap-(--gap) p-(--gap) inset-0 size-full z-3 overflow-hidden transition-colors [--ratio:-1] rtl:[--ratio:1]",
+        "fixed inset-0 z-3 flex size-full gap-2 overflow-hidden p-(--gap) transition-colors [--ratio:-1] rtl:[--ratio:1] sm:gap-(--gap)",
         open
-          ? "bg-black/10 pointer-events-auto"
-          : "bg-transparent pointer-events-none",
-        "lg:bg-transparent lg:pointer-events-none",
+          ? "pointer-events-auto bg-dark/20 backdrop-blur-[2px]"
+          : "pointer-events-none bg-transparent",
+        "lg:pointer-events-none lg:bg-transparent lg:backdrop-blur-none",
       )}
     >
       <Card
         className={cn(
-          "relative w-(--sidebar-main-width) translate-x-(--x) h-full transition-[translate] z-2",
+          "relative z-2 h-full w-(--sidebar-main-width) translate-x-(--x) rounded-2xl border-0 shadow-lg ring-1 ring-border/60 transition-[translate]",
           open
             ? "[--x:0]"
             : "[--x:calc(-100%-var(--gap))] rtl:[--x:calc(100%+var(--gap))] delay-150",
-          "lg:[--x:0] rtl:lg:[--x:0] lg:pointer-events-auto",
+          "lg:pointer-events-auto lg:[--x:0] rtl:lg:[--x:0]",
         )}
       >
-        <Card.Body className="flex flex-col h-full items-center justify-start overflow-auto">
-          <Image src={logo} alt={appConfig.title} className="block size-10" />
-          <ul className="w-full flex-1 space-y-4 lg:space-y-3 xl:pt-5 2xl:space-y-4 pt-5 overflow-auto">
+        <Card.Body className="flex h-full flex-col items-center justify-start overflow-auto py-5">
+          <div className="flex size-11 items-center justify-center rounded-2xl bg-primary/10">
+            <Image src={logo} alt={appConfig.title} className="block size-7" />
+          </div>
+          <ul className="w-full flex-1 space-y-2 overflow-auto pt-6 xl:pt-8">
             {navItems.map((e, i) => {
               const active = i === activeGroupIndex;
               return (
@@ -84,13 +84,15 @@ export default function Sidebar({
                         variant="text"
                         color={active ? "primary" : "dark"}
                         className={cn(
-                          "size-11 rounded-lg shadow-none",
-                          active ? "bg-light-primary" : "text-gray-500",
+                          "size-11 rounded-xl shadow-none transition-colors",
+                          active
+                            ? "bg-primary text-white hover:bg-primary"
+                            : "text-gray-500 hover:bg-gray-100 hover:text-gray-800",
                         )}
                         onClick={handleSetActiveGroupIndex(i)}
                         size="icon"
                       >
-                        <Icon name={e.icon} className="size-6" variant="Bulk" />
+                        <Icon name={e.icon} className="size-5" variant="Bulk" />
                       </Button>
                     </Toggle.Trigger>
                     <Toggle.Content>
@@ -108,34 +110,41 @@ export default function Sidebar({
       </Card>
       <Card
         className={cn(
-          "relative w-(--sidebar-prime-width) translate-x-(--x) h-full transition-[translate] z-1",
+          "relative z-1 h-full w-(--sidebar-prime-width) translate-x-(--x) rounded-2xl border-0 shadow-lg ring-1 ring-border/60 transition-[translate]",
           open
             ? "[--x:0] delay-150"
             : "[--x:calc(-100%-var(--sidebar-main-width)-var(--gap)*2)] rtl:[--x:calc(100%+var(--sidebar-main-width)+var(--gap)*2)]",
           "lg:delay-[0ms]",
           lgOpen
-            ? "lg:[--x:0] rtl:lg:[--x:0] lg:pointer-events-auto"
-            : "lg:[--x:calc(-100%-var(--sidebar-main-width)-var(--gap)*2)] rtl:lg:[--x:calc(100%+var(--sidebar-main-width)+var(--gap)*2)]",
+            ? "lg:pointer-events-auto lg:[--x:0] rtl:lg:[--x:0]"
+            : "lg:pointer-events-none lg:[--x:calc(-100%-var(--sidebar-main-width)-var(--gap)*2)] rtl:lg:[--x:calc(100%+var(--sidebar-main-width)+var(--gap)*2)]",
         )}
       >
-        <Card.Body className="flex flex-col h-full items-start justify-start overflow-auto">
-          <div className="w-full h-16 flex items-center px-4">
+        <Card.Body className="flex h-full flex-col items-start justify-start overflow-auto">
+          <div className="flex h-16 w-full items-center border-b border-border/60 px-4">
             <Typography
-              variant="body-2"
-              className="flex-1 truncate tracking-wider text-base text-gray-800"
+              variant="body-1"
+              className="flex-1 truncate font-semibold text-gray-900"
             >
               {activeGroup?.label}
             </Typography>
           </div>
-          <Fill className="w-full overflow-auto px-4">
+          <Fill className="w-full overflow-auto px-3 py-3">
             {activeGroup?.items?.map((e, i) => (
               <Fragment key={i}>
-                <ul className="w-full">
+                <ul className="w-full space-y-0.5">
                   {e.map((e) => (
-                    <li key={e.to} className="w-full h-fit">
+                    <li key={e.to} className="h-fit w-full">
                       <NavLink
                         to={e.to}
-                        className="flex items-center w-full h-8.5 text-[0.8125rem] text-gray-600 font-normal transition-colors hover:text-gray-900 [&.active]:text-primary [&.active]:font-medium"
+                        className={({ isActive }) =>
+                          cn(
+                            "flex h-9 w-full items-center rounded-lg px-3 text-sm font-medium transition-colors",
+                            isActive
+                              ? "bg-primary/10 text-primary"
+                              : "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
+                          )
+                        }
                         onClick={onHide}
                       >
                         {e.label}
@@ -143,7 +152,7 @@ export default function Sidebar({
                     </li>
                   ))}
                 </ul>
-                <Divider className="my-2.5 last:hidden" />
+                <Divider className="my-3 last:hidden" />
               </Fragment>
             ))}
           </Fill>
@@ -151,8 +160,9 @@ export default function Sidebar({
       </Card>
       <button
         type="button"
-        className="absolute inset-0 size-full opacity-0 cursor-default lg:hidden"
+        className="absolute inset-0 size-full cursor-default opacity-0 lg:hidden"
         onClick={onHide}
+        aria-label="Close menu"
       />
     </aside>
   );
